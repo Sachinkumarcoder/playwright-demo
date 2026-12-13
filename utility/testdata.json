@@ -1,0 +1,21 @@
+[
+    {
+        "user": "Sample",
+        "username": "sample123abc@gmail.com",
+        "password": "Sample@123",
+        "productName": "ADIDAS ORIGINAL",
+        "countryPartial": "aus",
+        "countryFull": "Australia",
+        "productOrderedId": "6960eac0c941646b7a8b3e68"
+        
+    },
+    {
+        "user": "Test",
+        "username": "test000@yahoo.com",
+        "password": "Test@123",
+        "productName": "ADIDAS ORIGINAL",
+        "countryPartial": "aus",
+        "countryFull": "Australia",
+        "productOrderedId": "6960eac0c941646b7a8b3e68" 
+    }
+]

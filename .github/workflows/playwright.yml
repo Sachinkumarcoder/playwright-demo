@@ -1,0 +1,38 @@
+name: Playwright Tests
+on:
+  push: 
+    branches: [main, master]
+  pull_request: 
+    branches: [main, master]
+  workflow_dispatch: 
+  jobs:
+    test: 
+      runs-on: ubuntu-latest
+    steps:
+      - name: Check repository
+        uses: actions/checkout@v4
+
+      - name: Setup node.jobs
+        uses: actions/Setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: npm ci 
+
+      - name: Install browsers
+        run: npx playwright install --with-deps
+
+      - name: Run playwright Tests
+        run: npx playwright test tests/ui/loginwithdatadriven.spec.js --project='chromium'
+
+      - name: Upload playwright repository
+        if: ${{!cancelled()}}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: | 
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore

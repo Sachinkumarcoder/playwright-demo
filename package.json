@@ -1,0 +1,23 @@
+{
+  "name": "playwright-interview",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "onlychrome": "npx playwright test tests/ui/dashboard.spec.js --project=chromium",
+    "onlyedge": "npx playwright test tests/ui/dashboard.spec.js --project='Microsoft Edge'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "allure-playwright": "^3.16.0",
+    "dotenv": "^18.0.10"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  }
+}
