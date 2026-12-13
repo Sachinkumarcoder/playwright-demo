@@ -27,7 +27,7 @@ on:
         run: npx playwright test tests/ui/loginwithdatadriven.spec.js --project='chromium'
 
       - name: Upload playwright repository
-        if: ${{!cancelled()}}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: playwright-test-results
