@@ -68,7 +68,7 @@ jobs:
           multiple-merge: true
 
       - name: merge into HTML report
-        run: npx playwright merge-report --reporter=html ./all-blob-reports
+        run: npx playwright merge-reports --reporter=html ./all-blob-reports
 
       - name: upload final TML report
         uses: actions/upload-artifact@v4
