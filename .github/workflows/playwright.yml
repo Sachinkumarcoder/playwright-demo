@@ -34,7 +34,7 @@ jobs:
         run: npx playwright test --grep "@functional" --project=chromium --shard=${{matrix.shardIndex}}/{{matrix.shardTotal}} --reporter=blob
 
       - name: Upload blob reporter
-        if: {{ !cancelled() }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: blob-report-${{matrix.shardIndex}}
@@ -43,7 +43,7 @@ jobs:
           if-no-files-found: ignore
 
   merge-reports:
-    if: {{ !cancelled() }}
+    if: ${{ !cancelled() }}
     need: [test]
     runs-on: ubuntu-latest
 
