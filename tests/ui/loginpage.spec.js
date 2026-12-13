@@ -1,6 +1,6 @@
 const {test, expect} = require('@playwright/test');
 
-test.only('login with valid credentials', async ({page}) => {
+test.only('@functional login with valid credentials', async ({page}) => {
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');
     await page.locator('input#userEmail').fill('sample123abc@gmail.com');
     await page.locator('#userPassword').fill('Sample@123');
@@ -9,7 +9,7 @@ test.only('login with valid credentials', async ({page}) => {
     await expect(page).toHaveTitle('Let\'s Shop');
 });
 
-test('login with invalid credentials', async ({page}) => {
+test('@functional login with invalid credentials', async ({page}) => {
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');
     await page.locator('input#userEmail').fill('sample123abc@gmail.com');
     await page.locator('#userPassword').fill('Sample@123dfg');
