@@ -19,7 +19,7 @@ export default defineConfig({
   use: {
     trace: 'on-first-retry',
     screenshot: 'off',
-    headless: false,
+    headless: !!process.env.CI,
     // viewport: {width: 1280, height: 720}
     video: 'retain-on-failure',
     // actionTimeout: 10*1000,
