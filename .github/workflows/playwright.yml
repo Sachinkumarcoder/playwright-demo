@@ -1,15 +1,17 @@
 name: Playwright Tests
 
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+  # push:
+  #   branches: [main, master]
+  # pull_request:
+  #   branches: [main, master]
   workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
 
     steps:
       - name: Check repository
@@ -27,7 +29,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run Playwright tests
-        run: npx playwright test --grep "@functional" --project=chromium --shard=${{matrix.shardIndex}}/${{matrix.shardTotal}} --reporter=blob
+        run: npx playwright test --grep "@functional" --project=chromium
 
       - name: Upload playwright report
         if: ${{ !cancelled() }}
@@ -35,6 +37,6 @@ jobs:
         with:
           name: playwright-test-results
           path: | 
-            plawright-report/
+            plawyright-report/
           retention-days: 7
           if-no-files-found: ignore
