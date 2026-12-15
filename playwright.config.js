@@ -17,7 +17,7 @@ export default defineConfig({
 
 
   use: {
-    trace: 'retain-on-failure',
+    trace: 'off',
     screenshot: 'off',
     headless: !!process.env.CI,
     // viewport: {width: 1280, height: 720}

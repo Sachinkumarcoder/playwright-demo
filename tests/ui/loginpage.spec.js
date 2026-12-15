@@ -2,6 +2,8 @@ const {test, expect} = require('@playwright/test');
 require('dotenv').config();
 
 test.only('@functional login with valid credentials', async ({page}) => {
+    // console.log('EMAIL:', process.env.USER1_EMAIL);
+    // console.log('PASS:', process.env.USER1_PASSWORD ? 'loaded' : 'MISSING');
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');
     await page.locator('input#userEmail').fill(process.env.USER1_EMAIL);
     await page.locator('#userPassword').fill(process.env.USER1_PASSWORD);
