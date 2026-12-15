@@ -1,7 +1,10 @@
 const {test, expect, request} = require('@playwright/test');
 const credentials = require('../../utility/testdata.json');
 const {ApiUtils} = require('../../utility/ApiUtils.js');
-const loginPayload = {userEmail: credentials.username, userPassword: credentials.password};
+require('dotenv').config();
+// const loginPayload = {userEmail: credentials.username, userPassword: credentials.password};
+const loginPayload = {userEmail: process.env.USER1_EMAIL, userPassword: process.env.USER1_PASSWORD};
+// const ordersPayload = {orders: [{country: credentials.countryFull, productOrderedId: credentials.productOrderedId}]};
 const ordersPayload = {orders: [{country: credentials.countryFull, productOrderedId: credentials.productOrderedId}]};
 let token;
 let response;

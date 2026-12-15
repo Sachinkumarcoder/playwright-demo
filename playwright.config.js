@@ -11,13 +11,13 @@ export default defineConfig({
     timeout: 5*1000
   },
   reporter: 'html',
-  // retries: 1,
+  retries: process.env.CI?2:0,
   // workers: 1,
 
 
 
   use: {
-    trace: 'on-first-retry',
+    trace: 'off',
     screenshot: 'off',
     headless: !!process.env.CI,
     // viewport: {width: 1280, height: 720}
@@ -30,7 +30,9 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { 
+        ...devices['Desktop Chrome']
+       },
     },
 
     // {

@@ -1,10 +1,11 @@
 const { test, expect } = require('@playwright/test');
+require('dotenv').config();
 
 test('place an order', async ({ page }) => {
     test.setTimeout(60 * 1000);
     await page.goto('https://rahulshettyacademy.com/client/#/auth/login');
-    await page.locator("#userEmail").fill('sample123abc@gmail.com');
-    await page.locator("#userPassword").fill('Sample@123');
+    await page.locator("#userEmail").fill(process.env.USER1_EMAIL);
+    await page.locator("#userPassword").fill(process.env.USER1_PASSWORD);
     await page.locator("#login").click();
     await page.waitForLoadState('networkidle');
     const totalProducts = page.locator('.card-body');

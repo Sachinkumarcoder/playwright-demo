@@ -1,4 +1,5 @@
 const {test, expect} = require('@playwright/test');
+require('dotenv').config();
 
 test('@functional Handling static dropdown', async ({page})=> {
     await page.goto("https://rahulshettyacademy.com/angularpractice/");
@@ -43,8 +44,8 @@ test('@functional Handling child windows', async ({browser}) => {
 test('@functional Handling different assertions', async ({page}) => {
     test.setTimeout(60*1000); // Test timeout for single test in test level
     await page.goto("https://rahulshettyacademy.com/client/#/auth/login", {timeout: 8*1000});
-    await page.locator('input#userEmail').fill('sample123abc@gmail.com');
-    await page.locator('#userPassword').fill('Sample@123', {timeout: 10*1000});
+    await page.locator('input#userEmail').fill(process.env.USER1_EMAIL);
+    await page.locator('#userPassword').fill(process.env.USER1_PASSWORD, {timeout: 10*1000});
     await page.locator('#login').click();
     console.log(await page.title());
     await expect(page).toHaveTitle('Let\'s Shop', {timeout:11*1000});

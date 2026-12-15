@@ -1,8 +1,7 @@
 [
     {
         "user": "Sample",
-        "username": "sample123abc@gmail.com",
-        "password": "Sample@123",
+        "userKey": "USER1",
         "productName": "ADIDAS ORIGINAL",
         "countryPartial": "aus",
         "countryFull": "Australia",
@@ -11,8 +10,7 @@
     },
     {
         "user": "Test",
-        "username": "test000@yahoo.com",
-        "password": "Test@123",
+        "userKey": "USER2",
         "productName": "ADIDAS ORIGINAL",
         "countryPartial": "aus",
         "countryFull": "Australia",
